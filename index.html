@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Petits Plats - Recettes de cuisine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./assets/favicon-petit-plat.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+   <header class="relative h-[667px] flex flex-col">
+        <div class="absolute inset-0 z-0">
+            <img src="./assets/header.webp" 
+                 alt="Plat de nouilles asiatiques" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <nav class="relative z-10 p-8 lg:px-12">
+            <img src="./assets/Logo-les-petits-plats.png">
+        </nav>
+
+        <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 text-center  ">
+           <h2 class="max-w-[700px] text-[#FFD15B] uppercase text-center mb-10 [font-family:'Anton'] text-[44px] leading-[60px] tracking-normal font-normal">
+    Cherchez parmi plus de 1500 recettes<br>
+    du quotidien, simples et délicieuses
+</h2>
+            
+            <div class="w-full max-w-[950px] relative">
+                <input type="text" 
+                       id="search" 
+                       placeholder="Rechercher une recette, un ingrédient, ..."
+                       class="w-full h-16 md:h-18 px-8 rounded-xl text-lg text-gray-700 focus:outline-none shadow-xl">
+                <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-[#1B1B1B] hover:bg-gray-800 text-white p-3 rounded-lg transition-colors">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-8 py-6">
+        
+        <div class="flex gap-4 items-center justify-between mb-6">
+            <div class="flex gap-4">
+                <div class="relative">
+                    <select id="ingredient-filter" 
+                            class="bg-white border border-gray-300 rounded-lg px-6 py-3 pr-10 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <option value="">Ingrédients</option>
+                    </select>
+                    <svg class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div class="relative">
+                    <select id="appliance-filter" 
+                            class="bg-white border border-gray-300 rounded-lg px-6 py-3 pr-10 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <option value="">Appareils</option>
+                    </select>
+                    <svg class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div class="relative">
+                    <select id="ustensil-filter" 
+                            class="bg-white border border-gray-300 rounded-lg px-6 py-3 pr-10 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <option value="">Ustensiles</option>
+                    </select>
+                    <svg class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <div id="recipe-count" class="text-xl font-semibold">
+                50 recettes
+
+            </div>
+        </div>
+                <div id="selected-tags" class="mb-4 flex flex-wrap gap-2"></div>
+
+    </div>
+
+    <main class="max-w-7xl mx-auto px-8 pb-12">
+        <div id="recipes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+        </div>
+    </main>
+<script src="js/recipes.js"></script>
+<script src="js/search-foreach.js"></script>
+<script src="js/search-map.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
